@@ -1,0 +1,204 @@
+<resources>
+    <string name="app_name">BydAutoLock</string>
+    <string name="byd_autolock_title">BYD AutoLock</string>
+    <string name="byd_autolock_subtitle">Smart Proximity Control</string>
+    
+    <!-- MainActivity -->
+    <string name="auto_proximity_lock_title">AutoProximity Lock</string>
+    <string name="service_inactive">Service is inactive</string>
+    <string name="service_active">Service is active &amp; running</string>
+    <string name="live_proximity_telemetry">Live Proximity Telemetry</string>
+    <string name="zone_state_label">Zone State:</string>
+    <string name="zone_state_far">FAR (Locked)</string>
+    <string name="zone_state_near">NEAR (Unlocked)</string>
+    <string name="raw_rssi_label">Raw: %s dBm</string>
+    <string name="smoothed_rssi_label">Smooth: %s dBm</string>
+    <string name="raw_rssi_placeholder">Raw: -- dBm</string>
+    <string name="smoothed_rssi_placeholder">Smooth: -- dBm</string>
+    <string name="last_command_label">Last Command: %s</string>
+    <string name="last_command_placeholder">Last Command: None</string>
+    <string name="manual_override_title">Manual Override Commands</string>
+    <string name="btn_unlock_doors">Unlock Doors</string>
+    <string name="btn_lock_doors">Lock Doors</string>
+    <string name="ac_control_title">Air Conditioning (A/C)</string>
+    <string name="ac_control_desc">Toggle climate controls</string>
+    <string name="ac_status_placeholder">Toggle climate controls</string>
+    <string name="btn_start_ac">Start A/C</string>
+    <string name="btn_stop_ac">Stop A/C</string>
+    <string name="ac_temp_on_unlock">Auto A/C Temp on Unlock:</string>
+    <string name="ac_wind_on_unlock">Auto A/C Wind on Unlock:</string>
+    <string-array name="ac_wind_options">
+        <item>Auto</item>
+        <item>Level 1</item>
+        <item>Level 2</item>
+        <item>Level 3</item>
+        <item>Level 4</item>
+        <item>Level 5</item>
+        <item>Level 6</item>
+        <item>Level 7</item>
+    </string-array>
+    <string name="ac_cycle_mode_on_unlock">Auto A/C Circulation on Unlock:</string>
+    <string-array name="ac_cycle_mode_options">
+        <item>Recirculate (Inside)</item>
+        <item>Fresh Air (Outside)</item>
+    </string-array>
+    <string name="auto_ac_checkbox">Automatically start A/C when doors unlock</string>
+    <string name="auto_ac_off_checkbox">Automatically stop A/C when doors lock</string>
+    <string name="ac_status_running">A/C is currently running (%s°C)</string>
+    <string name="ac_status_stopped">A/C is stopped</string>
+    <string name="battery_optimize_warning_title">Battery Optimization Warning</string>
+    <string name="battery_optimize_warning_desc">Screen-off locking may fail. Exclude from optimization for reliable background proximity triggers.</string>
+    <string name="btn_fix_now">Fix Now</string>
+
+    <!-- SettingAuthActivity -->
+    <string name="cloud_account_setup">Cloud Account Setup</string>
+    <string name="hint_username">BYD Username (Email)</string>
+    <string name="hint_password">BYD Password</string>
+    <string name="hint_pin">BYD Control PIN (6 digits)</string>
+    <string name="select_region">Select Region</string>
+    <string name="btn_test_connection">Test Connection &amp; Save</string>
+    <string name="log_terminal_header">Log Terminal</string>
+    <string name="log_terminal_idle">Idle. Awaiting configuration...</string>
+    <string name="scan_log_terminal_header">BLE Scan Log Terminal</string>
+
+    <!-- SettingBluetoothActivity -->
+    <string name="select_proximity_device">Select Proximity Device</string>
+    <string name="select_proximity_desc">Select the Bluetooth device paired with your car</string>
+    <string name="target_vehicle_vin">Target Vehicle VIN</string>
+    <string name="active_device_config">Active Device Config</string>
+    <string name="no_device_selected">No Bluetooth device selected</string>
+    <string name="btn_scan_ble">Scan BLE Advertisers</string>
+    <string name="btn_stop_scan_ble">Stop BLE Scan</string>
+    <string name="discovered_ble_header">Discovered BLE Advertisers</string>
+    <string name="btn_next_threshold">Next: Configure Signal Thresholds</string>
+
+    <!-- SettingThresholdActivity -->
+    <string name="step_indicator_1">Step 1 of 2</string>
+    <string name="step_indicator_2">Step 2 of 2</string>
+    <string name="wizard_title_unlock">Door Unlock Proximity Measurement</string>
+    <string name="wizard_desc_unlock">Stand at the exact position where you want the car doors to UNLOCK. We will sample the live Bluetooth signal strength.</string>
+    <string name="wizard_title_lock">Door Lock Proximity Measurement</string>
+    <string name="wizard_desc_lock">Walk to the exact position where you want the car doors to LOCK. Click the button to measure.</string>
+    <string name="connected_device_label">Connected Device</string>
+    <string name="device_mac_placeholder">Device name (MAC)</string>
+    <string name="live_signal_strength">Live Signal Strength</string>
+    <string name="scanning_rssi_placeholder">Scanning: -- dBm</string>
+    <string name="btn_start_measurement">Use Current Position\'s Proximity</string>
+    <string name="cb_delayed_measurement">Start measurement after 5 seconds</string>
+    <string name="measuring_delay_countdown">Measurement starts in %1$ds... (Put phone in pocket/bag)</string>
+    <string name="measuring_progress_title">Sampling Bluetooth signals... (5s)</string>
+    <string name="measuring_progress_countdown">Sampling Bluetooth signals... (%1$ds)</string>
+    <string name="measured_average_placeholder">Measured Signal Average: -- dBm</string>
+    <string name="measured_average_result">Measured Signal Average: %1$d dBm</string>
+    <string name="slider_fine_tune_desc">Adjust the slider below to fine-tune the sensitivity manually if needed.\n(Left: triggers farther, Right: triggers closer)</string>
+    <string name="unlock_sensitivity_label">Unlock Threshold Sensitivity</string>
+    <string name="lock_sensitivity_label">Lock Threshold Sensitivity</string>
+    <string name="dbm_placeholder">-68 dBm</string>
+    <string name="slider_left_guide">◀ Farther (-100 dB)</string>
+    <string name="slider_right_guide">Closer (-30 dB) ▶</string>
+    <string name="hysteresis_warning_desc">[Warning] Lock RSSI must be weaker than Unlock RSSI by at least 5 dBm to avoid locking loops.</string>
+    <string name="btn_confirm_step_1">Confirm (Go to Step 2)</string>
+    <string name="btn_confirm_step_2">Complete &amp; Save</string>
+    <string name="unspecified_device">Unspecified BLE Device</string>
+
+    <!-- Java Actions, Logs and Toasts -->
+    <string name="toast_login_required">Please log in first.</string>
+    <string name="toast_select_device_required">Please select a Bluetooth device first.</string>
+    <string name="toast_enable_bluetooth">Please enable Bluetooth.</string>
+    <string name="toast_permissions_required">Permissions are required for signal measurement.</string>
+    <string name="toast_calibration_failed">Calibration failed: No BLE packages captured. Make sure your device is broadcasting.</string>
+    <string name="toast_save_blocked">Save Blocked: Unlock RSSI must be weaker than Lock RSSI by at least 5 dBm.</string>
+    <string name="toast_save_success">Auto-Lock proximity configuration saved successfully!</string>
+    <string name="toast_pin_required">Please fill in all details. PIN must be 6 digits.</string>
+    <string name="toast_connection_verified">Connection Verified!</string>
+    <string name="toast_no_vehicles">No vehicles found on this account.</string>
+    <string name="toast_ac_start">Climate control command sent: A/C Start</string>
+    <string name="toast_ac_stop">Climate control command sent: A/C Stop</string>
+    <string name="toast_manual_lock">Manual lock command sent</string>
+    <string name="toast_manual_unlock">Manual unlock command sent</string>
+
+    <string name="service_monitoring">Monitoring device: %1$s</string>
+    <string name="toast_config_incomplete">Configuration is incomplete.</string>
+    <string name="status_sending_unlock">Sending Manual Unlock...</string>
+    <string name="status_sending_lock">Sending Manual Lock...</string>
+    <string name="toast_unlock_success">Manual Unlock: Success</string>
+    <string name="toast_unlock_failed">Manual Unlock: Failed</string>
+    <string name="status_unlock_success">Manual Unlock: Success</string>
+    <string name="toast_error">Error: %1$s</string>
+    <string name="status_unlock_error">Manual Unlock Error: %1$s</string>
+    <string name="toast_lock_success">Manual Lock: Success</string>
+    <string name="toast_lock_failed">Manual Lock: Failed</string>
+    <string name="status_lock_success">Manual Lock: Success</string>
+    <string name="status_lock_error">Manual Lock Error: %1$s</string>
+    <string name="status_sending_ac_start">Sending A/C Start Command...</string>
+    <string name="status_sending_ac_stop">Sending A/C Stop Command...</string>
+    <string name="status_ac_start_failed">Climate control failed to start</string>
+    <string name="status_ac_stop_failed">Climate control failed to stop</string>
+    <string name="status_ac_error">A/C Error: %1$s</string>
+
+    <string name="status_starting_test">Starting cloud connection test...</string>
+    <string name="log_configuring_region">Configuring BYD client API for region: %1$s</string>
+    <string name="log_authenticating">Authenticating username: %1$s</string>
+    <string name="log_login_success">Login successful! User ID: %1$s</string>
+    <string name="log_fetching_vins">Fetching associated vehicle VIN list...</string>
+    <string name="log_no_vehicles_warning">[Warning] Authentication succeeded, but no vehicles were found on this account.</string>
+    <string name="log_vins_found">Found %1$d vehicles: %2$s</string>
+    <string name="log_save_success">Credentials and vehicle mappings saved successfully.</string>
+    <string name="log_fetch_failed">[Error] Fetch vehicle list failed: %1$s</string>
+    <string name="toast_fetch_vins_failed">Failed to get vehicle list.</string>
+    <string name="log_auth_failed">[Error] Authentication failed: %1$s</string>
+    <string name="toast_auth_failed">Authentication failed.</string>
+    <string name="toast_selected_device">Selected device: %1$s</string>
+    <string name="toast_scanner_unavailable">Bluetooth LE Scanner not available.</string>
+    <string name="scan_mode_label">BLE Scan Mode:</string>
+    <string-array name="ble_scan_mode_options">
+        <item>Balanced (Normal)</item>
+        <item>Low Latency (Fast, Recommended)</item>
+        <item>Low Power (Slow, Battery Saver)</item>
+    </string-array>
+
+    <!-- Vehicle Location / GPS -->
+    <string name="gps_card_title">Vehicle Location</string>
+    <string name="gps_status_loading">Loading...</string>
+    <string name="gps_status_no_vin">No VIN</string>
+    <string name="gps_status_error">Error</string>
+    <string name="gps_status_invalid">Invalid</string>
+    <string name="gps_status_valid">Valid</string>
+    <string name="gps_latitude_label">Latitude:</string>
+    <string name="gps_longitude_label">Longitude:</string>
+    <string name="gps_updated_label">Updated:</string>
+    <string name="gps_invalid_warning">The vehicle returned uninitialized coordinates (0, 0). This usually happens when the ignition is off or GPS is unavailable.</string>
+    <string name="gps_stale_warning">Warning: Location coordinates may be stale (engine is off).</string>
+    <string name="gps_error_desc">Failed to fetch GPS information: %1$s</string>
+    <string name="btn_open_in_google_maps">View in Google Maps</string>
+    <string name="gps_last_known_title">Last Saved Location</string>
+    <string name="gps_source_label">Record Source:</string>
+    <string name="btn_open_last_saved_in_google_maps">View Last Saved in Maps</string>
+    <string name="geofencing_checkbox">Enable Geofencing Battery Saver (requires location)</string>
+    <string name="bg_location_dialog_title">Background Location Required</string>
+    <string name="bg_location_dialog_desc">Geofencing requires "Allow all the time" location access to monitor vehicle proximity in the background. Please select "Allow all the time" on the next screen.</string>
+    <string name="toast_location_permission_denied">Geofencing disabled: Location permission denied.</string>
+    <string name="tile_label">Auto Proximity Lock</string>
+    <string name="notif_action_unlock">Unlock</string>
+    <string name="notif_action_lock">Lock</string>
+    <string name="notif_action_stop">Stop Service</string>
+    <string name="selected_vehicle_label">Active Vehicle:</string>
+    <string name="bt_disabled_warning">Bluetooth is disabled!</string>
+    <string name="auto_unlock_checkbox">Unlock on approach</string>
+    <string name="auto_lock_checkbox">Lock on departure</string>
+    <string name="debug_logging_checkbox">Enable debug logging (saves to DB)</string>
+    
+    <!-- Log Viewer Activity -->
+    <string name="logs_activity_title">System Logs Debugging</string>
+    <string name="logs_copied_toast">Logs copied to clipboard.</string>
+    <string name="logs_clear_confirm_title">Clear Logs</string>
+    <string name="logs_clear_confirm_desc">Are you sure you want to delete all stored debug logs?</string>
+    <string name="btn_clear">Clear</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="hint_search_logs">Search log messages...</string>
+    <string name="filter_chip_all">All</string>
+    <string name="filter_chip_service">Service</string>
+    <string name="filter_chip_geofence">Geofence</string>
+    <string name="filter_chip_ble">Bluetooth</string>
+    <string name="filter_chip_api">API/Action</string>
+</resources>

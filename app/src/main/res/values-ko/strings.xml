@@ -1,0 +1,202 @@
+<resources>
+    <string name="app_name">BydAutoLock</string>
+    <string name="byd_autolock_title">BYD AutoLock</string>
+    <string name="byd_autolock_subtitle">스마트 근접 도어 제어</string>
+    
+    <!-- MainActivity -->
+    <string name="auto_proximity_lock_title">자동 근접 도어 제어</string>
+    <string name="service_inactive">서비스가 비활성화 상태입니다</string>
+    <string name="service_active">서비스가 실행 중입니다</string>
+    <string name="live_proximity_telemetry">실시간 차량 근접 수신 정보</string>
+    <string name="zone_state_label">차량 거리 상태:</string>
+    <string name="zone_state_far">멀어짐 (잠김)</string>
+    <string name="zone_state_near">가까워짐 (열림)</string>
+    <string name="raw_rssi_label">실시간: %s dBm</string>
+    <string name="smoothed_rssi_label">필터링: %s dBm</string>
+    <string name="raw_rssi_placeholder">실시간: -- dBm</string>
+    <string name="smoothed_rssi_placeholder">필터링: -- dBm</string>
+    <string name="last_command_label">최근 제어 명령: %s</string>
+    <string name="last_command_placeholder">최근 제어 명령: 없음</string>
+    <string name="manual_override_title">수동 도어/공조 제어</string>
+    <string name="btn_unlock_doors">문 열림</string>
+    <string name="btn_lock_doors">문 잠김</string>
+    <string name="ac_control_title">에어컨 공조 제어</string>
+    <string name="ac_control_desc">원격으로 차량 에어컨을 제어합니다</string>
+    <string name="ac_status_placeholder">원격으로 차량 에어컨을 제어합니다</string>
+    <string name="btn_start_ac">에어컨 켜기</string>
+    <string name="btn_stop_ac">에어컨 끄기</string>
+    <string name="ac_temp_on_unlock">문 열림 시 에어컨 온도:</string>
+    <string name="ac_wind_on_unlock">문 열림 시 에어컨 바람세기:</string>
+    <string-array name="ac_wind_options">
+        <item>자동</item>
+        <item>1단계</item>
+        <item>2단계</item>
+        <item>3단계</item>
+        <item>4단계</item>
+        <item>5단계</item>
+        <item>6단계</item>
+        <item>7단계</item>
+    </string-array>
+    <string name="ac_cycle_mode_on_unlock">문 열림 시 공기 순환 모드:</string>
+    <string-array name="ac_cycle_mode_options">
+        <item>내기 순환 (실내)</item>
+        <item>외기 순환 (실외)</item>
+    </string-array>
+    <string name="auto_ac_checkbox">문이 열릴 때 자동으로 에어컨 켜기</string>
+    <string name="auto_ac_off_checkbox">문이 잠길 때 자동으로 에어컨 끄기</string>
+    <string name="ac_status_running">에어컨이 작동 중입니다 (%s°C)</string>
+    <string name="ac_status_stopped">에어컨 정지됨</string>
+    <string name="battery_optimize_warning_title">배터리 최적화 예외 설정 필요</string>
+    <string name="battery_optimize_warning_desc">화면이 꺼졌을 때 자동 도어 제어가 실패할 수 있습니다. 백그라운드 작동을 위해 배터리 최적화 대상에서 제외해 주세요.</string>
+    <string name="btn_fix_now">지금 설정</string>
+
+    <!-- SettingAuthActivity -->
+    <string name="cloud_account_setup">클라우드 계정 설정</string>
+    <string name="hint_username">BYD 사용자명 (이메일)</string>
+    <string name="hint_password">BYD 비밀번호</string>
+    <string name="hint_pin">BYD 제어 PIN (6자리)</string>
+    <string name="select_region">국가/지역 선택</string>
+    <string name="btn_test_connection">로그인 확인 및 저장</string>
+    <string name="log_terminal_header">커넥션 로그 터미널</string>
+    <string name="log_terminal_idle">대기 중. 로그인 설정을 진행해 주세요...</string>
+    <string name="scan_log_terminal_header">BLE 스캔 로그 터미널</string>
+
+    <!-- SettingBluetoothActivity -->
+    <string name="select_proximity_device">근접 감지 기기 설정</string>
+    <string name="select_proximity_desc">차량과 페어링되어 있는 블루투스 기기를 선택해 주세요</string>
+    <string name="target_vehicle_vin">대상 차량 차대번호 (VIN)</string>
+    <string name="active_device_config">선택된 기기 설정</string>
+    <string name="no_device_selected">선택된 블루투스 기기가 없습니다</string>
+    <string name="btn_scan_ble">블루투스(BLE) 기기 탐색</string>
+    <string name="btn_stop_scan_ble">기기 탐색 중지</string>
+    <string name="discovered_ble_header">탐색된 블루투스(BLE) 기기 목록</string>
+    <string name="btn_next_threshold">다음: 신호 세기 감도 설정</string>
+
+    <!-- SettingThresholdActivity -->
+    <string name="step_indicator_1">2단계 중 1단계</string>
+    <string name="step_indicator_2">2단계 중 2단계</string>
+    <string name="wizard_title_unlock">문 열림 거리(신호 세기) 측정</string>
+    <string name="wizard_desc_unlock">자동차 문이 자동으로 열리기를 원하는 위치에 선 다음, 아래 버튼을 눌러 블루투스 신호 세기를 측정해 주세요.</string>
+    <string name="wizard_title_lock">문 잠김 거리(신호 세기) 측정</string>
+    <string name="wizard_desc_lock">자동차 문이 자동으로 잠기기를 원하는 위치(차량에서 좀 더 멀어진 위치)에 선 다음, 아래 버튼을 눌러 블루투스 신호 세기를 측정해 주세요.</string>
+    <string name="connected_device_label">연결된 차량용 블루투스 기기</string>
+    <string name="device_mac_placeholder">기기 이름 (MAC)</string>
+    <string name="live_signal_strength">실시간 신호 세기</string>
+    <string name="scanning_rssi_placeholder">기기 탐색 중... -- dBm</string>
+    <string name="btn_start_measurement">현재 위치에서 측정 시작</string>
+    <string name="measuring_progress_title">블루투스 신호 측정 중... (5초)</string>
+    <string name="measuring_progress_countdown">블루투스 신호 측정 중... (%1$d초)</string>
+    <string name="measured_average_placeholder">측정된 신호 세기 평균: -- dBm</string>
+    <string name="measured_average_result">측정된 신호 세기 평균: %1$d dBm</string>
+    <string name="slider_fine_tune_desc">필요한 경우 아래 슬라이더를 조절하여 신호 세기를 미세 조정할 수 있습니다.\n(좌측으로 옮기면 좀 더 멀리서 작동, 우측으로 옮기면 좀 더 가까이서 작동)</string>
+    <string name="unlock_sensitivity_label">문 열림 감도 설정</string>
+    <string name="lock_sensitivity_label">문 잠김 감도 설정</string>
+    <string name="dbm_placeholder">-68 dBm</string>
+    <string name="slider_left_guide">◀ 멀리서 작동 (-100 dB)</string>
+    <string name="slider_right_guide">가까이서 작동 (-30 dB) ▶</string>
+    <string name="hysteresis_warning_desc">[주의] 문 잠김 감도는 문 열림 감도보다 최소 5 dBm 이상 약해야(더 먼 거리여야) 의도치 않은 잠금/해제 반복 현상을 방지할 수 있습니다.</string>
+    <string name="btn_confirm_step_1">확인 (2단계로 이동)</string>
+    <string name="btn_confirm_step_2">설정 완료 및 저장</string>
+    <string name="unspecified_device">이름 없는 블루투스 기기</string>
+
+    <!-- Java Actions, Logs and Toasts -->
+    <string name="toast_login_required">먼저 로그인을 진행해 주세요.</string>
+    <string name="toast_select_device_required">먼저 설정할 블루투스 기기를 선택해 주세요.</string>
+    <string name="toast_enable_bluetooth">블루투스를 활성화해 주세요.</string>
+    <string name="toast_permissions_required">신호 측정을 위해 블루투스 및 위치 권한이 필요합니다.</string>
+    <string name="toast_calibration_failed">측정 실패: 블루투스 신호 패킷을 수신하지 못했습니다. 기기가 켜져 있고 방송 중인지 확인해 주세요.</string>
+    <string name="toast_save_blocked">저장 불가: 문 열림 감도는 문 잠김 감도보다 최소 5 dBm 이상 강해야(더 가까워야) 합니다.</string>
+    <string name="toast_save_success">차량 문 열림/잠김 감도 설정이 성공적으로 저장되었습니다!</string>
+    <string name="toast_pin_required">정보를 모두 입력해 주세요. PIN은 6자리 숫자여야 합니다.</string>
+    <string name="toast_connection_verified">로그인에 성공했습니다!</string>
+    <string name="toast_no_vehicles">이 계정에 연동된 차량을 찾을 수 없습니다.</string>
+    <string name="toast_ac_start">공조 제어 명령 전송: 에어컨 작동</string>
+    <string name="toast_ac_stop">공조 제어 명령 전송: 에어컨 정지</string>
+    <string name="toast_manual_lock">원격 잠금 명령을 전송했습니다.</string>
+    <string name="toast_manual_unlock">원격 열림 명령을 전송했습니다.</string>
+
+    <string name="service_monitoring">감지 중인 기기: %1$s</string>
+    <string name="toast_config_incomplete">설정이 불완전합니다.</string>
+    <string name="status_sending_unlock">원격 열림 명령 전송 중...</string>
+    <string name="status_sending_lock">원격 잠금 명령 전송 중...</string>
+    <string name="toast_unlock_success">원격 열림 성공</string>
+    <string name="toast_unlock_failed">원격 열림 실패</string>
+    <string name="status_unlock_success">원격 열림 성공</string>
+    <string name="toast_error">오류: %1$s</string>
+    <string name="status_unlock_error">원격 열림 오류: %1$s</string>
+    <string name="toast_lock_success">원격 잠금 성공</string>
+    <string name="toast_lock_failed">원격 잠금 실패</string>
+    <string name="status_lock_success">원격 잠금 성공</string>
+    <string name="status_lock_error">원격 잠금 오류: %1$s</string>
+    <string name="status_sending_ac_start">에어컨 작동 명령 전송 중...</string>
+    <string name="status_sending_ac_stop">에어컨 정지 명령 전송 중...</string>
+    <string name="status_ac_start_failed">에어컨 공조 작동에 실패했습니다</string>
+    <string name="status_ac_stop_failed">에어컨 공조 정지에 실패했습니다</string>
+    <string name="status_ac_error">에어컨 제어 오류: %1$s</string>
+
+    <string name="status_starting_test">클라우드 커넥션 테스트 시작 중...</string>
+    <string name="log_configuring_region">국가/지역에 맞게 API 도메인 설정 중: %1$s</string>
+    <string name="log_authenticating">사용자 인증 중: %1$s</string>
+    <string name="log_login_success">인증 성공! 사용자 식별 번호: %1$s</string>
+    <string name="log_fetching_vins">차량의 VIN(차대번호) 목록 가져오는 중...</string>
+    <string name="log_no_vehicles_warning">[주의] 계정 인증에 성공했으나 연동된 차량을 찾을 수 없습니다.</string>
+    <string name="log_vins_found">%1$d개의 차량을 발견했습니다: %2$s</string>
+    <string name="log_save_success">인증 정보와 차량 매핑이 성공적으로 저장되었습니다.</string>
+    <string name="log_fetch_failed">[오류] 차량 목록 요청 실패: %1$s</string>
+    <string name="toast_fetch_vins_failed">차량 목록을 가져오지 못했습니다.</string>
+    <string name="log_auth_failed">[오류] 계정 인증 실패: %1$s</string>
+    <string name="toast_auth_failed">인증에 실패했습니다.</string>
+    <string name="toast_selected_device">선택된 기기: %1$s</string>
+    <string name="toast_scanner_unavailable">블루투스 LE 스캐너를 사용할 수 없습니다.</string>
+    <string name="scan_mode_label">BLE 스캔 모드:</string>
+    <string-array name="ble_scan_mode_options">
+        <item>균형 모드 (일반)</item>
+        <item>저지연 모드 (빠름, 권장)</item>
+        <item>저전력 모드 (느림, 배터리 절약)</item>
+    </string-array>
+
+    <!-- Vehicle Location / GPS -->
+    <string name="gps_card_title">차량 위치 정보</string>
+    <string name="gps_status_loading">조회 중...</string>
+    <string name="gps_status_no_vin">차대번호 없음</string>
+    <string name="gps_status_error">조회 실패</string>
+    <string name="gps_status_invalid">잘못된 좌표</string>
+    <string name="gps_status_valid">위치 확인됨</string>
+    <string name="gps_latitude_label">위도:</string>
+    <string name="gps_longitude_label">경도:</string>
+    <string name="gps_updated_label">수신 시간:</string>
+    <string name="gps_invalid_warning">차량에서 초기화되지 않은 좌표(0, 0)가 반환되었습니다. 시동이 꺼져 있거나 GPS 신호 음영 지역일 수 있습니다.</string>
+    <string name="gps_stale_warning">주의: 위치 정보가 최신 상태가 아닙니다 (차량 시동 꺼짐 의심).</string>
+    <string name="gps_error_desc">GPS 정보를 가져오지 못했습니다: %1$s</string>
+    <string name="btn_open_in_google_maps">구글 지도에서 보기</string>
+    <string name="gps_last_known_title">마지막으로 저장된 주차 위치</string>
+    <string name="gps_source_label">기록 출처:</string>
+    <string name="btn_open_last_saved_in_google_maps">마지막 저장 위치 구글 지도에서 보기</string>
+    <string name="geofencing_checkbox">지오펜싱 배터리 절약 모드 활성화 (위치 권한 필요)</string>
+    <string name="bg_location_dialog_title">백그라운드 위치 권한 필요</string>
+    <string name="bg_location_dialog_desc">지오펜싱 기능을 사용하여 백그라운드에서 차량 근접 모니터링을 하려면 위치 권한을 \"항상 허용\"으로 설정해야 합니다. 다음 화면에서 \"항상 허용\"을 선택해 주세요.</string>
+    <string name="toast_location_permission_denied">지오펜싱 비활성화됨: 위치 권한 거부됨.</string>
+    <string name="tile_label">자동 근접 도어락</string>
+    <string name="notif_action_unlock">문열림</string>
+    <string name="notif_action_lock">문잠금</string>
+    <string name="notif_action_stop">서비스 끄기</string>
+    <string name="selected_vehicle_label">선택된 차량:</string>
+    <string name="bt_disabled_warning">블루투스가 꺼져 있습니다!</string>
+    <string name="auto_unlock_checkbox">가까이 가면 문 열기</string>
+    <string name="auto_lock_checkbox">멀어지면 문 잠그기</string>
+    <string name="debug_logging_checkbox">디버깅용 로그 남기기 (로컬 DB 저장)</string>
+    
+    <!-- Log Viewer Activity (Korean) -->
+    <string name="logs_activity_title">시스템 로그 디버깅</string>
+    <string name="logs_copied_toast">로그가 클립보드에 복사되었습니다.</string>
+    <string name="logs_clear_confirm_title">로그 초기화</string>
+    <string name="logs_clear_confirm_desc">저장된 모든 디버그 로그를 삭제하시겠습니까?</string>
+    <string name="btn_clear">삭제</string>
+    <string name="btn_cancel">취소</string>
+    <string name="hint_search_logs">로그 메시지 검색...</string>
+    <string name="filter_chip_all">전체</string>
+    <string name="filter_chip_service">서비스</string>
+    <string name="filter_chip_geofence">지오펜스</string>
+    <string name="filter_chip_ble">블루투스</string>
+    <string name="filter_chip_api">API/동작</string>
+</resources>

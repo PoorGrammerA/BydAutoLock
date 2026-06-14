@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Core Theme Colors -->
+    <color name="bg_dark">#121212</color>
+    <color name="card_bg">#1A1D24</color>
+    <color name="card_border">#2C3540</color>
+    
+    <color name="primary">#00D2C4</color> <!-- Neon Cyan/Teal -->
+    <color name="primary_dark">#009A90</color>
+    <color name="accent">#00E676</color> <!-- Accent green -->
+    
+    <!-- Text Colors -->
+    <color name="text_primary">#F5F6F9</color>
+    <color name="text_secondary">#8E9AA8</color>
+    <color name="text_muted">#5C6A79</color>
+    
+    <!-- Actions and Status -->
+    <color name="action_unlock">#00E676</color>
+    <color name="action_lock">#FF3D00</color>
+    <color name="action_ac">#29B6F6</color>
+    <color name="status_connected">#00E676</color>
+    <color name="status_disconnected">#FF3D00</color>
+    
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="overlay_black_40">#66000000</color>
+</resources>

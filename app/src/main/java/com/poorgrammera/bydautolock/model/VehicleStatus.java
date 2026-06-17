@@ -1,24 +1,24 @@
 package com.poorgrammera.bydautolock.model;
 
 /**
- * BYD 李⑤웾???곹깭 ?곗씠?곕? ?덉쟾?섍쾶 ?닿린 ?꾪븳 ?쒖닔 ?먮컮 媛앹껜(POJO)?낅땲??
- * Android ?섍꼍?먯꽌 ViewModel???닿린 ?곹빀?섎룄濡?媛蹂띻쾶 ?ㅺ퀎?섏뿀?듬땲??
+ * BYD 차량의 상태 데이터를 안전하게 담기 위한 순수 자바 객체(POJO)입니다.
+ * Android 환경에서 ViewModel에 담기 적합하도록 가볍게 설계되었습니다.
  */
 public class VehicleStatus {
     
-    // 諛고꽣由??붾웾 (%)
+    // 배터리 잔량 (%)
     private int batteryPercentage;
     
-    // 二쇳뻾 媛??嫄곕━ (km)
+    // 주행 가능 거리 (km)
     private double drivingRange;
     
-    // 李⑤웾 ?좉툑 ?곹깭 (true: ?좉?, false: ?대┝)
+    // 차량 잠금 상태 (true: 잠김, false: 열림)
     private boolean isLocked;
     
-    // ?꾩옱 ?먯뼱而??덊꽣 耳쒖쭚 ?щ?
+    // 현재 에어컨/히터 켜짐 여부
     private boolean isClimateOn;
 
-    // ?ㅻ궡 ?⑤룄
+    // 실내 온도
     private double interiorTemperature;
 
     // Driving State Indicators
@@ -112,7 +112,7 @@ public class VehicleStatus {
                 "km, isLocked=" + isLocked +
                 ", isClimateOn=" + isClimateOn +
                 ", interiorTemp=" + interiorTemperature +
-                "째C}";
+                "°C}";
     }
 }
 

@@ -1,7 +1,7 @@
 package com.poorgrammera.bydautolock.model;
 
 /**
- * BYD 李⑤웾??異⑹쟾 ?곹깭 ?뺣낫瑜??대뒗 ?곗씠??紐⑤뜽 ?대옒?ㅼ엯?덈떎.
+ * BYD 차량의 충전 상태 정보를 담는 데이터 모델 클래스입니다.
  */
 public class ChargingStatus {
     private boolean isCharging;
@@ -32,7 +32,7 @@ public class ChargingStatus {
     public void setBatteryPercentage(int batteryPercentage) { this.batteryPercentage = batteryPercentage; }
 
     /**
-     * ?꾩땐源뚯? ?⑥? ?쒓컙??遺??⑥쐞濡??섏궛?섏뿬 諛섑솚?⑸땲??
+     * 완충까지 남은 시간을 분 단위로 환산하여 반환합니다.
      */
     public int getTimeToFullMinutes() {
         if (remainingHours < 0 || remainingMinutes < 0) return -1;

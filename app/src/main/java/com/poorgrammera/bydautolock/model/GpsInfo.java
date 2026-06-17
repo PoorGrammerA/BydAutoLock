@@ -1,7 +1,7 @@
 package com.poorgrammera.bydautolock.model;
 
 /**
- * BYD 李⑤웾??GPS ?꾩튂 ?뺣낫瑜??대뒗 ?곗씠??紐⑤뜽 ?대옒?ㅼ엯?덈떎.
+ * BYD 차량의 GPS 위치 정보를 담는 데이터 모델 클래스입니다.
  */
 public class GpsInfo {
     private double latitude;
@@ -34,7 +34,7 @@ public class GpsInfo {
                 ", longitude=" + longitude +
                 ", speed=" + speed +
                 "km/h, direction=" + direction +
-                "째, timestamp=" + timestamp +
+                "°, timestamp=" + timestamp +
                 '}';
     }
 }

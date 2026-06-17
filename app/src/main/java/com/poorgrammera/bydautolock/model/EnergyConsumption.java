@@ -1,7 +1,7 @@
 package com.poorgrammera.bydautolock.model;
 
 /**
- * BYD 李⑤웾???곕퉬 諛??먮꼫吏 ?뚮퉬 ?뺣낫瑜??대뒗 ?곗씠??紐⑤뜽 ?대옒?ㅼ엯?덈떎.
+ * BYD 차량의 연비 및 에너지 소비 정보를 담는 데이터 모델 클래스입니다.
  */
 public class EnergyConsumption {
     private double odometer;             // totalMileage (km)

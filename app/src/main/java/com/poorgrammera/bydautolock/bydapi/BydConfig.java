@@ -1,8 +1,8 @@
 package com.poorgrammera.bydautolock.bydapi;
 
 /**
- * BYD ?곕룞 ?ㅼ젙???대뒗 ?대옒?ㅼ엯?덈떎.
- * 吏???쒓뎅, ?좊읇 ?????곕Ⅸ API URL 諛?援?? 肄붾뱶瑜?愿由ы빀?덈떎.
+ * BYD 연동 설정을 담는 클래스입니다.
+ * 지역(한국, 유럽 등)에 따른 API URL 및 국가 코드를 관리합니다.
  */
 public class BydConfig {
     private String baseUrl;

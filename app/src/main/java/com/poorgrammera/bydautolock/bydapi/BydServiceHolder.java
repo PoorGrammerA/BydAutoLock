@@ -1,7 +1,7 @@
 package com.poorgrammera.bydautolock.bydapi;
 
 /**
- * BydVehicleService? ?쒖뼱 PIN??Activity 媛?怨듭쑀?섍린 ?꾪븳 ?깃???????대옒?ㅼ엯?덈떎.
+ * BydVehicleService와 제어 PIN을 Activity 간 공유하기 위한 싱글톤 저장 클래스입니다.
  */
 public class BydServiceHolder {
     private static BydVehicleService instance;

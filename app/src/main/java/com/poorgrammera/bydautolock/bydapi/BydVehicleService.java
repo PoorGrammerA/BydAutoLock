@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * BYD 李⑤웾 ?쒖뼱 諛??곹깭 議고쉶瑜??대떦?섎뒗 ?듭떖 ?쒕퉬???대옒?ㅼ엯?덈떎.
+ * BYD 차량 제어 및 상태 조회를 담당하는 핵심 서비스 클래스입니다.
  */
 public class BydVehicleService {
 
@@ -34,14 +34,14 @@ public class BydVehicleService {
         this.bangcleCodec = new BangcleCodec();
         this.config = config;
         
-        // 湲곌린 ?뺣낫 ?ㅼ젙 (Python pyBYD 湲곕낯媛믨낵 ?쇱튂?쒗궡)
+        // 기기 정보 설정 (Python pyBYD 기본값과 일치시킴)
         deviceProfile.put("ostype", "and");
         deviceProfile.put("imei", "BANGCLE01234");
         deviceProfile.put("mac", "00:00:00:00:00:00");
         deviceProfile.put("model", "POCO F1");
         deviceProfile.put("sdk", "35");
         deviceProfile.put("mod", "Xiaomi");
-        deviceProfile.put("imeiMD5", "00000000000000000000000000000000"); // login ??username??MD5濡???뼱?뚯?
+        deviceProfile.put("imeiMD5", "00000000000000000000000000000000"); // login 시 username의 MD5로 쓰이는듯
         deviceProfile.put("mobileBrand", "XIAOMI");
         deviceProfile.put("mobileModel", "POCO F1");
         deviceProfile.put("deviceType", "0");
@@ -77,7 +77,7 @@ public class BydVehicleService {
     public void setEncryToken(String encryToken) { this.encryToken = encryToken; }
 
     /**
-     * Map???쒖꽌媛 蹂댁옣??而댄뙥??JSON 臾몄옄?대줈 蹂?섑빀?덈떎. (checkcode 怨꾩궛??
+     * Map의 순서가 보장된 컴팩트한 JSON 문자열로 변환합니다. (checkcode 계산용)
      */
     private String toSortedJson(Map<String, Object> map) {
         StringBuilder sb = new StringBuilder("{");
@@ -149,7 +149,7 @@ public class BydVehicleService {
             outerMap.put("serviceTime", reqTimestamp);
             
             String outerJsonNoCheck = toSortedJson(outerMap);
-            String checkcode = CryptoUtils.computeCheckcode(outerJsonNoCheck); // 湲곗〈 ?명솚 ?좎?
+            String checkcode = CryptoUtils.computeCheckcode(outerJsonNoCheck); // 기존 인증 유지
             outerMap.put("checkcode", checkcode);
             String finalOuterJson = toSortedJson(outerMap);
 
@@ -241,7 +241,7 @@ public class BydVehicleService {
 
     public void login(String username, String password, BydApiCallback<String> callback) {
         try {
-            // imeiMD5瑜?username??MD5 ?댁떆濡??숈쟻 ?ㅼ젙 (pyBYD 湲곕낯 ?숈옉)
+            // imeiMD5를 username의 MD5 해시로 동적 설정 (pyBYD 기본 동작)
             String derivedImeiMD5 = CryptoUtils.md5Hex(username);
             deviceProfile.put("imeiMD5", derivedImeiMD5);
 
@@ -407,7 +407,7 @@ public class BydVehicleService {
                         }
                         status.setDrivingRange(range);
 
-                        // 媛쒕퀎 ?꾩뼱???곹깭 ?먯젙 (1=UNLOCKED, 2=LOCKED, 0=UNAVAILABLE)
+                        // 개별 도어의 상태 판정 (1=UNLOCKED, 2=LOCKED, 0=UNAVAILABLE)
                         int lf = result.optInt("leftFrontDoorLock", 0);
                         int rf = result.optInt("rightFrontDoorLock", 0);
                         int lr = result.optInt("leftRearDoorLock", 0);
@@ -427,14 +427,14 @@ public class BydVehicleService {
                         status.setEpb(result.optInt("epb", -1));
                         status.setSpeed(result.optDouble("speed", 0.0));
                         
-                        // HVAC(?먯뼱而? ?ㅼ떆媛??곹깭 異붽? 議고쉶 諛??곗씠??諛깆뾽(?⑤룄 ??
+                        // HVAC(에어컨) 실시간 상태 추가 조회 및 데이터 백업(온도 등)
                         fetchHvacStatusRaw(vin, new BydApiCallback<JSONObject>() {
                             @Override
                             public void onSuccess(JSONObject hvacResult) {
                                 int hvacStatus = hvacResult.optInt("status", 0);
                                 status.setClimateOn(hvacStatus == 1);
 
-                                // ?붾젅硫뷀듃由??⑤룄媛 0.0??寃쎌슦 getStatusNow???ㅻ궡 ?⑤룄濡?諛깆뾽 (?쇳떚??-129 ?쒖쇅)
+                                // 텔레메트리 온도가 0.0인 경우 getStatusNow의 실내 온도로 백업 (특이값 -129 제외)
                                 double hvacTemp = hvacResult.optDouble("tempInCar", 0.0);
                                 if (status.getInteriorTemperature() == 0.0 && hvacTemp != 0.0 && hvacTemp != -129.0) {
                                     status.setInteriorTemperature(hvacTemp);
@@ -659,7 +659,7 @@ public class BydVehicleService {
                     if (attempt < 10) {
                         pollControlResult(vin, commandType, serial, pin, attempt + 1, callback);
                     } else {
-                        callback.onError("?대쭅 以??ㅻ쪟: " + msg, e);
+                        callback.onError("폴링 중 오류: " + msg, e);
                     }
                 }
             });
@@ -716,11 +716,11 @@ public class BydVehicleService {
     }
 
     public void startClimate(String vin, double temp, int durationMinutes, String pin, BydApiCallback<Boolean> callback) {
-        startClimate(vin, temp, durationMinutes, 2, null, pin, callback); // 湲곕낯媛? ?닿린?쒗솚(2), Auto wind speed
+        startClimate(vin, temp, durationMinutes, 2, null, pin, callback); // 기본값: 내기순환(2), Auto wind speed
     }
 
     public void startClimate(String vin, double temp, int durationMinutes, int cycleMode, String pin, BydApiCallback<Boolean> callback) {
-        startClimate(vin, temp, durationMinutes, cycleMode, null, pin, callback); // 湲곕낯媛? Auto wind speed
+        startClimate(vin, temp, durationMinutes, cycleMode, null, pin, callback); // 기본값: Auto wind speed
     }
 
     public void startClimate(String vin, double temp, int durationMinutes, int cycleMode, Integer windLevel, String pin, BydApiCallback<Boolean> callback) {
@@ -729,7 +729,7 @@ public class BydVehicleService {
         params.put("mainSettingTempNew", temp * 2.0);
         params.put("copilotSettingTemp", celsiusToScale(temp));
         params.put("copilotSettingTempNew", temp * 2.0);
-        params.put("cycleMode", cycleMode); // 1 = ?멸린?쒗솚, 2 = ?닿린?쒗솚
+        params.put("cycleMode", cycleMode); // 1 = 외기순환, 2 = 내기순환
         params.put("timeSpan", minutesToTimeSpan(durationMinutes));
         params.put("remoteMode", 4);
         params.put("airAccuracy", 1);
@@ -816,7 +816,7 @@ public class BydVehicleService {
 
     private int celsiusToScale(double tempC) {
         if (tempC < 15.0 || tempC > 31.0) {
-            throw new IllegalArgumentException("Temperature must be between 15.0 and 31.0 째C");
+            throw new IllegalArgumentException("Temperature must be between 15.0 and 31.0 ℃");
         }
         return Math.max(1, Math.min(17, (int) Math.round(tempC - 14.0)));
     }

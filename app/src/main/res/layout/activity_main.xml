@@ -355,6 +355,17 @@
                         app:cornerRadius="12dp" />
                 </LinearLayout>
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_engine_off"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/btn_engine_off"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    app:backgroundTint="#D32F2F"
+                    app:cornerRadius="12dp" />
+
                 <!-- Climate Control Toggle Box -->
                 <View
                     android:layout_width="match_parent"

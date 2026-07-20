@@ -434,6 +434,41 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        binding.btnEngineOff.setOnClickListener(v -> {
+            String vin = getTargetVin();
+            String pin = storageManager.getPin();
+            if (vin == null || pin == null) {
+                Toast.makeText(this, getString(R.string.toast_config_incomplete), Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            binding.btnEngineOff.setEnabled(false);
+            binding.tvLastApiCall.setText(getString(R.string.status_sending_engine_off));
+
+            BydVehicleService service = BydServiceHolder.getInstance();
+            if (service != null) {
+                service.turnOffEngine(vin, pin, new BydApiCallback<>() {
+                    @Override
+                    public void onSuccess(Boolean result) {
+                        runOnUiThread(() -> {
+                            binding.btnEngineOff.setEnabled(true);
+                            Toast.makeText(MainActivity.this, result ? getString(R.string.toast_engine_off_success) : getString(R.string.toast_engine_off_failed, "실패"), Toast.LENGTH_SHORT).show();
+                            binding.tvLastApiCall.setText(result ? getString(R.string.toast_engine_off_success) : getString(R.string.toast_engine_off_failed, "실패"));
+                        });
+                    }
+
+                    @Override
+                    public void onError(String msg, Exception e) {
+                        runOnUiThread(() -> {
+                            binding.btnEngineOff.setEnabled(true);
+                            Toast.makeText(MainActivity.this, getString(R.string.toast_engine_off_failed, msg), Toast.LENGTH_SHORT).show();
+                            binding.tvLastApiCall.setText(getString(R.string.toast_engine_off_failed, msg));
+                        });
+                    }
+                });
+            }
+        });
+
         binding.btnAcToggle.setOnClickListener(v -> {
             String vin = getTargetVin();
             String pin = storageManager.getPin();

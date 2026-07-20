@@ -432,7 +432,8 @@ public class BydVehicleService {
                             @Override
                             public void onSuccess(JSONObject hvacResult) {
                                 int hvacStatus = hvacResult.optInt("status", 0);
-                                status.setClimateOn(hvacStatus == 1);
+                                int acSwitch = hvacResult.optInt("acSwitch", 0);
+                                status.setClimateOn(hvacStatus == 1 || hvacStatus == 2 || acSwitch == 1);
 
                                 // 텔레메트리 온도가 0.0인 경우 getStatusNow의 실내 온도로 백업 (특이값 -129 제외)
                                 double hvacTemp = hvacResult.optDouble("tempInCar", 0.0);
@@ -461,6 +462,7 @@ public class BydVehicleService {
 
     public void fetchHvacStatusRaw(String vin, BydApiCallback<JSONObject> callback) {
         Map<String, Object> innerMap = buildInnerBaseMap(vin, null);
+        innerMap.put("airConditioningMode", "1");
         postTokenSecure("/control/getStatusNow", innerMap, vin, new BydApiCallback<JSONObject>() {
             @Override
             public void onSuccess(JSONObject result) {
@@ -489,8 +491,22 @@ public class BydVehicleService {
                 HvacStatus status = new HvacStatus();
                 status.setInteriorTemperature(target.optDouble("tempInCar", 0.0));
                 status.setExteriorTemperature(target.optDouble("tempOutCar", 0.0));
-                status.setTargetTemperature(target.optDouble("mainSettingTempNew", 0.0));
-                status.setAcOn(target.optInt("status", 0) == 1);
+                
+                double targetTemp = target.optDouble("mainSettingTempNew", 0.0);
+                if (targetTemp == 0.0) {
+                    double tempCode = target.optDouble("mainSettingTemp", 0.0);
+                    if (tempCode > 0) {
+                        if ("KR".equalsIgnoreCase(config.getCountryCode())) {
+                            targetTemp = scaleToCelsiusKR((int) tempCode);
+                        } else {
+                            targetTemp = tempCode + 14.0;
+                        }
+                    }
+                }
+                status.setTargetTemperature(targetTemp);
+                int hvacStatus = target.optInt("status", 0);
+                int acSwitch = target.optInt("acSwitch", 0);
+                status.setAcOn(hvacStatus == 1 || hvacStatus == 2 || acSwitch == 1);
                 status.setWindLevel(target.optInt("windPosition", 0));
                 status.setCycleMode(target.optInt("cycleChoice", 0));
                 status.setAirConditioningMode(target.optInt("airConditioningMode", 0));
@@ -725,26 +741,46 @@ public class BydVehicleService {
 
     public void startClimate(String vin, double temp, int durationMinutes, int cycleMode, Integer windLevel, String pin, BydApiCallback<Boolean> callback) {
         Map<String, Object> params = new LinkedHashMap<>();
-        params.put("mainSettingTemp", celsiusToScale(temp));
-        params.put("mainSettingTempNew", temp * 2.0);
-        params.put("copilotSettingTemp", celsiusToScale(temp));
-        params.put("copilotSettingTempNew", temp * 2.0);
-        params.put("cycleMode", cycleMode); // 1 = 외기순환, 2 = 내기순환
-        params.put("timeSpan", minutesToTimeSpan(durationMinutes));
-        params.put("remoteMode", 4);
-        params.put("airAccuracy", 1);
-        if (windLevel != null) {
-            params.put("airConditioningMode", 2); // 2 = MANUAL
-            params.put("windLevel", windLevel);
+        if ("KR".equalsIgnoreCase(config.getCountryCode())) {
+            params.put("airSet", null);
+            params.put("remoteMode", 4);
+            params.put("timeSpan", minutesToTimeSpan(durationMinutes));
+            params.put("mainSettingTemp", celsiusToScaleKR(temp));
+            params.put("copilotSettingTemp", celsiusToScaleKR(temp));
+            params.put("cycleMode", cycleMode); // 1 = 외기순환, 2 = 내기순환
+            params.put("airAccuracy", 2);
+            if (windLevel != null) {
+                params.put("airConditioningMode", 2); // 2 = MANUAL
+                params.put("windLevel", windLevel);
+            } else {
+                params.put("airConditioningMode", 1); // 1 = AUTO
+            }
         } else {
-            params.put("airConditioningMode", 1); // 1 = AUTO
+            params.put("mainSettingTemp", celsiusToScale(temp));
+            params.put("mainSettingTempNew", temp * 2.0);
+            params.put("copilotSettingTemp", celsiusToScale(temp));
+            params.put("copilotSettingTempNew", temp * 2.0);
+            params.put("cycleMode", cycleMode); // 1 = 외기순환, 2 = 내기순환
+            params.put("timeSpan", minutesToTimeSpan(durationMinutes));
+            params.put("remoteMode", 4);
+            params.put("airAccuracy", 1);
+            if (windLevel != null) {
+                params.put("airConditioningMode", 2); // 2 = MANUAL
+                params.put("windLevel", windLevel);
+            } else {
+                params.put("airConditioningMode", 1); // 1 = AUTO
+            }
+            params.put("airSet", null);
         }
-        params.put("airSet", null);
         sendRemoteControlCommand(vin, "OPENAIR", params, pin, callback);
     }
 
     public void stopClimate(String vin, String pin, BydApiCallback<Boolean> callback) {
         sendRemoteControlCommand(vin, "CLOSEAIR", null, pin, callback);
+    }
+
+    public void turnOffEngine(String vin, String pin, BydApiCallback<Boolean> callback) {
+        sendRemoteControlCommand(vin, "TURNOFFENGINE", null, pin, callback);
     }
 
     public void controlSeatClimate(String vin, SeatClimateParams params, String pin, BydApiCallback<Boolean> callback) {
@@ -819,6 +855,16 @@ public class BydVehicleService {
             throw new IllegalArgumentException("Temperature must be between 15.0 and 31.0 ℃");
         }
         return Math.max(1, Math.min(17, (int) Math.round(tempC - 14.0)));
+    }
+
+    private int celsiusToScaleKR(double tempC) {
+        // 한국 BYD 앱 규격: 섭씨 = 16.5 + (코드 / 2.0) => 코드 = (섭씨 - 16.5) * 2.0 (범위 1 = 17°C ~ 21 = 27°C)
+        int scale = (int) Math.round((tempC - 16.5) * 2.0);
+        return Math.max(1, Math.min(21, scale));
+    }
+
+    private double scaleToCelsiusKR(int scale) {
+        return 16.5 + (scale / 2.0);
     }
 
     private int minutesToTimeSpan(int minutes) {

@@ -20,6 +20,10 @@
     <string name="manual_override_title">수동 도어/공조 제어</string>
     <string name="btn_unlock_doors">문 열림</string>
     <string name="btn_lock_doors">문 잠김</string>
+    <string name="btn_engine_off">시동 끄기</string>
+    <string name="status_sending_engine_off">시동 끄기 명령 전송 중...</string>
+    <string name="toast_engine_off_success">시동을 껐습니다</string>
+    <string name="toast_engine_off_failed">시동 끄기 실패: %s</string>
     <string name="ac_control_title">에어컨 공조 제어</string>
     <string name="ac_control_desc">원격으로 차량 에어컨을 제어합니다</string>
     <string name="ac_status_placeholder">원격으로 차량 에어컨을 제어합니다</string>

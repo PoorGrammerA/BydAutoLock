@@ -20,6 +20,10 @@
     <string name="manual_override_title">Manual Override Commands</string>
     <string name="btn_unlock_doors">Unlock Doors</string>
     <string name="btn_lock_doors">Lock Doors</string>
+    <string name="btn_engine_off">Turn Off Engine</string>
+    <string name="status_sending_engine_off">Sending engine off command...</string>
+    <string name="toast_engine_off_success">Engine turned off successfully</string>
+    <string name="toast_engine_off_failed">Engine off failed: %s</string>
     <string name="ac_control_title">Air Conditioning (A/C)</string>
     <string name="ac_control_desc">Toggle climate controls</string>
     <string name="ac_status_placeholder">Toggle climate controls</string>

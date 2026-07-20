@@ -1044,7 +1044,7 @@ public class AutoLockForegroundService extends Service {
         
         BydVehicleService service = BydServiceHolder.getInstance();
         if (service != null) {
-            service.startClimate(vin, temp, 15, cycleMode, windLevel, pin, new BydApiCallback<>() {
+            service.startClimate(vin, temp, storageManager.getAcDuration(), cycleMode, windLevel, pin, new BydApiCallback<>() {
                 @Override
                 public void onSuccess(Boolean result) {
                     Log.i(TAG, "Proximity auto-AC outcome: Success");

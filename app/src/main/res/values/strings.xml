@@ -29,7 +29,15 @@
     <string name="ac_status_placeholder">Toggle climate controls</string>
     <string name="btn_start_ac">Start A/C</string>
     <string name="btn_stop_ac">Stop A/C</string>
-    <string name="ac_temp_on_unlock">Auto A/C Temp on Unlock:</string>
+    <string name="ac_temp_on_unlock">A/C Temperature:</string>
+    <string name="ac_duration_on_unlock">A/C Operating Duration:</string>
+    <string-array name="ac_duration_options">
+        <item>10 Mins</item>
+        <item>15 Mins</item>
+        <item>20 Mins</item>
+        <item>25 Mins</item>
+        <item>30 Mins</item>
+    </string-array>
     <string name="ac_wind_on_unlock">Auto A/C Wind on Unlock:</string>
     <string-array name="ac_wind_options">
         <item>Auto</item>

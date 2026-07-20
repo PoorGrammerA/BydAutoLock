@@ -219,7 +219,7 @@ public class MainActivity extends AppCompatActivity {
     private void setupAcSelectors() {
         // Build A/C temperature range (16.0C to 30.0C, step 0.5)
         List<String> temps = new ArrayList<>();
-        for (double t = 16.0; t <= 30.0; t += 0.5) {
+        for (double t = 17.0; t <= 27.0; t += 0.5) {
             temps.add(String.format(Locale.getDefault(), "%.1f°C", t));
         }
 
@@ -248,6 +248,35 @@ public class MainActivity extends AppCompatActivity {
                     storageManager.setAcTargetTemp(val);
                 } catch (NumberFormatException e) {
                     e.printStackTrace();
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {}
+        });
+
+        // Build A/C duration options from resources
+        String[] durationOptions = getResources().getStringArray(R.array.ac_duration_options);
+        ArrayAdapter<String> durationAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, durationOptions);
+        durationAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        binding.spAcDuration.setAdapter(durationAdapter);
+
+        int savedDuration = storageManager.getAcDuration();
+        int durationIndex = 0; // Default 15 mins (index 1)
+        int[] durationValues = {10, 15, 20, 25, 30};
+        for (int i = 0; i < durationValues.length; i++) {
+            if (durationValues[i] == savedDuration) {
+                durationIndex = i;
+                break;
+            }
+        }
+        binding.spAcDuration.setSelection(durationIndex);
+
+        binding.spAcDuration.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                if (position >= 0 && position < durationValues.length) {
+                    storageManager.setAcDuration(durationValues[position]);
                 }
             }
 
@@ -487,7 +516,8 @@ public class MainActivity extends AppCompatActivity {
                 Integer windLevel = windLevelVal > 0 ? windLevelVal : null;
                 int cycleMode = storageManager.getAcCycleMode();
                 binding.tvAcStatus.setText(getString(R.string.status_sending_ac_start));
-                service.startClimate(vin, temp, 15, cycleMode, windLevel, pin, new BydApiCallback<>() {
+                int duration = storageManager.getAcDuration();
+                service.startClimate(vin, temp, duration, cycleMode, windLevel, pin, new BydApiCallback<>() {
                     @Override
                     public void onSuccess(Boolean result) {
                         runOnUiThread(() -> {

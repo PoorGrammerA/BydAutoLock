@@ -35,6 +35,7 @@ public class StorageManager {
     private static final String KEY_AC_TARGET_TEMP = "ac_target_temp";
     private static final String KEY_AC_WIND_LEVEL = "ac_wind_level";
     private static final String KEY_AC_CYCLE_MODE = "ac_cycle_mode";
+    private static final String KEY_AC_DURATION = "ac_duration";
     private static final String KEY_BLE_SCAN_MODE = "ble_scan_mode";
     private static final String KEY_GEOFENCING_ENABLED = "geofencing_enabled";
     private static final String KEY_AUTO_UNLOCK_ON_APPROACH = "auto_unlock_on_approach";
@@ -229,6 +230,14 @@ public class StorageManager {
 
     public void setAcCycleMode(int value) {
         prefs.edit().putInt(KEY_AC_CYCLE_MODE, value).apply();
+    }
+
+    public int getAcDuration() {
+        return prefs.getInt(KEY_AC_DURATION, 10);
+    }
+
+    public void setAcDuration(int value) {
+        prefs.edit().putInt(KEY_AC_DURATION, value).apply();
     }
 
     // 0 = Balanced, 1 = Low Latency (default), 2 = Low Power

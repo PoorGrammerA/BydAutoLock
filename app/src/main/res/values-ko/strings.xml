@@ -29,7 +29,15 @@
     <string name="ac_status_placeholder">원격으로 차량 에어컨을 제어합니다</string>
     <string name="btn_start_ac">에어컨 켜기</string>
     <string name="btn_stop_ac">에어컨 끄기</string>
-    <string name="ac_temp_on_unlock">문 열림 시 에어컨 온도:</string>
+    <string name="ac_temp_on_unlock">에어컨 설정 온도:</string>
+    <string name="ac_duration_on_unlock">에어컨 작동 시간:</string>
+    <string-array name="ac_duration_options">
+        <item>10분</item>
+        <item>15분</item>
+        <item>20분</item>
+        <item>25분</item>
+        <item>30분</item>
+    </string-array>
     <string name="ac_wind_on_unlock">문 열림 시 에어컨 바람세기:</string>
     <string-array name="ac_wind_options">
         <item>자동</item>

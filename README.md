@@ -23,6 +23,44 @@ This application was created through **reverse engineering** of the official BYD
 
 BYD AutoLock is an Android application designed for BYD vehicles to monitor the Bluetooth signal strength (RSSI) of your vehicle and automatically lock or unlock the doors based on your proximity. 
 
+
+## 🔵 BLE Version Available / BLE 방식 프로젝트
+
+A newer experimental version of this project is also available that uses **BYD Watch-style Bluetooth Low Energy (BLE) authentication and direct vehicle control**.
+
+👉 **[BYD BLE AutoLock](https://github.com/PoorGrammerA/BydBleAutoLock)**
+
+Unlike this project, which primarily controls the vehicle through BYD's reverse-engineered **REST / Cloud APIs**, the BLE version communicates directly with the vehicle over Bluetooth whenever possible.
+
+The BLE project includes:
+
+- BYD Watch-style QR provisioning
+- Pure-Java `dkey` BLE authentication
+- Direct BLE lock/unlock and vehicle control
+- BLE-first control with REST API fallback
+- Android Keystore-backed protection for BLE key material and server credentials
+
+The BLE implementation is currently a **proof of concept** and has been validated primarily with the Korean (`KR`) Watch API flow on a BYD ATTO 3. See the BLE project's README for supported regions, limitations, and security notes.
+
+---
+
+이 프로젝트와 별도로 **BYD Watch 방식의 Bluetooth Low Energy(BLE) 인증 및 차량 직접 제어**를 사용하는 새로운 실험적 버전도 공개되어 있습니다.
+
+👉 **[BYD BLE AutoLock](https://github.com/PoorGrammerA/BydBleAutoLock)**
+
+현재 프로젝트가 주로 리버스 엔지니어링된 BYD **REST / Cloud API**를 통해 차량을 제어하는 방식인 것과 달리, BLE 버전은 가능한 경우 **스마트폰과 차량이 Bluetooth로 직접 통신하여 차량을 제어**합니다.
+
+BLE 프로젝트에는 다음 기능이 포함되어 있습니다.
+
+- BYD Watch 방식 QR 프로비저닝
+- Pure-Java `dkey` BLE 인증
+- BLE를 통한 직접 문열림/잠금 및 차량 제어
+- BLE 우선 제어 및 필요 시 REST API fallback
+- Android Keystore를 이용한 BLE 키 및 서버 인증정보 보호
+
+BLE 구현은 현재 **Proof of Concept(PoC)** 단계이며, 주로 한국(`KR`) Watch API와 BYD ATTO 3 조합에서 검증되었습니다. 지원 범위, 제한 사항 및 보안 관련 내용은 BLE 프로젝트의 README를 참고해 주세요.
+
+
 ## 🏗️ Architecture
 The app operates via a background service (`AutoLockForegroundService`) that:
 1.  **Continuous / Smart BLE Scanning**: Uses Bluetooth Low Energy (BLE) scanning to continuously monitor the vehicle's signal strength.
